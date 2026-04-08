@@ -1,0 +1,65 @@
+DATA DICTIONARY – hotel_bookings_clean.csv
+============================================================
+
+ORIGINAL FEATURES (unchanged)
+----------------------------------------
+hotel                          : Hotel type (Resort Hotel / City Hotel)
+is_canceled                    : TARGET – 1 = cancelled, 0 = kept  [binary]
+lead_time                      : Days between booking and arrival date
+arrival_date_month             : Month of arrival (string)
+arrival_date_week_number       : ISO week number of arrival
+arrival_date_day_of_month      : Day of month of arrival
+stays_in_weekend_nights        : Weekend nights booked (Sat/Sun)
+stays_in_week_nights           : Weekday nights booked (Mon–Fri)
+adults                         : Number of adults
+children                       : Number of children (NaN → 0)
+babies                         : Number of babies
+meal                           : Meal plan code (BB/HB/FB/SC/Undefined)
+country                        : Country of origin (NaN → 'Unknown')
+market_segment                 : Booking market segment
+distribution_channel           : Booking channel
+is_repeated_guest              : 1 if previously stayed at hotel
+previous_cancellations         : # prior cancelled bookings by guest
+previous_bookings_not_canceled : # prior kept bookings by guest
+reserved_room_type             : Room type at time of booking
+assigned_room_type             : Room type at check-in
+booking_changes                : # amendments to booking
+deposit_type                   : Deposit category (No Deposit / Non Refund / Refundable)
+agent                          : Travel agent ID (NaN → 0 = direct)
+company                        : Company ID (NaN → 0 = no corporate account)
+days_in_waiting_list           : Days booking was on waiting list
+customer_type                  : Booking category (Transient / Contract / Group / Transient-Party)
+adr                            : Average Daily Rate (capped at 99th pct)
+required_car_parking_spaces    : # parking spaces requested
+total_of_special_requests      : # special requests made
+
+ENGINEERED FEATURES
+----------------------------------------
+room_mismatch                      : [int] 1 if reserved_room_type != assigned_room_type
+total_nights                       : [int] stays_in_weekend_nights + stays_in_week_nights
+lead_time_bin                      : [category] Lead time bucketed: 0-7d, 8-30d, 31-90d, 91-180d, 181-365d, 365d+
+has_special_request                : [int] 1 if total_of_special_requests > 0
+has_parking                        : [int] 1 if required_car_parking_spaces > 0
+pct_previously_cancelled           : [float] previous_cancellations / (previous_cancellations + previous_bookings_not_canceled + 1)
+is_weekend_arrival                 : [int] 1 if arrival day is Friday (4) or Saturday (5)
+is_high_risk_deposit               : [int] 1 if deposit_type == "Non Refund"
+is_high_risk_segment               : [int] 1 if market_segment in ["Groups", "Online TA"]
+deposit_x_leadtime                 : [float] is_high_risk_deposit × lead_time (interaction term)
+
+ONE-HOT ENCODED COLUMNS
+----------------------------------------
+hotel_*                        : Dummies for hotel (City Hotel, Resort Hotel)
+deposit_type_*                 : Dummies for deposit_type
+customer_type_*                : Dummies for customer_type
+market_segment_*               : Dummies for market_segment
+distribution_channel_*         : Dummies for distribution_channel
+reserved_room_type_*           : Dummies for reserved room type (A–P)
+assigned_room_type_*           : Dummies for assigned room type (A–P)
+meal_*                         : Dummies for meal plan
+lead_time_bin_*                : Dummies for lead_time_bin (0-7d … 365d+)
+
+DROPPED COLUMNS (leakage / redundant)
+----------------------------------------
+reservation_status             : Directly encodes outcome – data leakage
+reservation_status_date        : Derived from outcome – data leakage
+arrival_date_year              : Temporal leakage; month/day retained

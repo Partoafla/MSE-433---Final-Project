@@ -1,0 +1,46 @@
+DATA CLEANING & FEATURE ENGINEERING SUMMARY
+============================================================
+
+CLEANING STEPS
+----------------------------------------
+Original dataset:  119,390 rows × 32 columns
+Step 1 – Remove duplicates:          -31,994 rows  →  87,396 remaining
+Step 2 – Remove zero-guest rows:     -   166 rows  →  87,230 remaining
+Step 3 – Remove zero-night stays:    -   591 rows  →  86,639 remaining
+Step 4 – Remove negative ADR:        -     1 rows  →  86,638 remaining
+Step 5 – Cap ADR at 99th pct ($262.00):  843 values capped  →  86,638 rows
+  Fill 'company' NaN (81,468 rows) with 0
+  Fill 'agent' NaN (11,958 rows) with 0
+  Fill 'country' NaN (442 rows) with 'Unknown'
+After cleaning – total missing values: 0
+Dropped leakage columns: ['reservation_status', 'reservation_status_date', 'arrival_date_year']
+
+FINAL DATASET:  86,638 rows × 83 columns
+  Saved to:     data/hotel_bookings_clean.csv
+  File size:    15.6 MB
+
+NEW FEATURES CREATED
+----------------------------------------
+  room_mismatch                       [int]  1 if reserved_room_type != assigned_room_type
+  total_nights                        [int]  stays_in_weekend_nights + stays_in_week_nights
+  lead_time_bin                       [category]  Lead time bucketed: 0-7d, 8-30d, 31-90d, 91-180d, 181-365d, 365d+
+  has_special_request                 [int]  1 if total_of_special_requests > 0
+  has_parking                         [int]  1 if required_car_parking_spaces > 0
+  pct_previously_cancelled            [float]  previous_cancellations / (previous_cancellations + previous_bookings_not_canceled + 1)
+  is_weekend_arrival                  [int]  1 if arrival day is Friday (4) or Saturday (5)
+  is_high_risk_deposit                [int]  1 if deposit_type == "Non Refund"
+  is_high_risk_segment                [int]  1 if market_segment in ["Groups", "Online TA"]
+  deposit_x_leadtime                  [float]  is_high_risk_deposit × lead_time (interaction term)
+
+ONE-HOT ENCODING
+----------------------------------------
+  Columns encoded: hotel, deposit_type, customer_type, market_segment, distribution_channel, reserved_room_type, assigned_room_type, meal, lead_time_bin
+  Dummy columns added: 44
+
+LEAKAGE COLUMNS DROPPED
+----------------------------------------
+  ['reservation_status', 'reservation_status_date', 'arrival_date_year']
+
+MISSING VALUES IN FINAL DATASET
+----------------------------------------
+  None — dataset is complete.

@@ -1,0 +1,28 @@
+DATA QUALITY REPORT – Hotel Booking Demand Dataset
+============================================================
+
+DUPLICATES: 31,994 duplicate rows (26.80%)
+
+OUTLIERS (IQR method, columns with notable outliers):
+  adr: 3,793 outliers  [min=-6.4, max=5400.0, bounds=(-15.8, 211.1)]
+  lead_time: 3,005 outliers  [min=0.0, max=737.0, bounds=(-195.0, 373.0)]
+  stays_in_weekend_nights: 265 outliers  [min=0.0, max=19.0, bounds=(-3.0, 5.0)]
+  stays_in_week_nights: 3,354 outliers  [min=0.0, max=50.0, bounds=(-2.0, 6.0)]
+  adults: 29,710 outliers  [min=0.0, max=55.0, bounds=(2.0, 2.0)]
+  children: 8,590 outliers  [min=0.0, max=10.0, bounds=(0.0, 0.0)]
+  babies: 917 outliers  [min=0.0, max=10.0, bounds=(0.0, 0.0)]
+  days_in_waiting_list: 3,698 outliers  [min=0.0, max=391.0, bounds=(0.0, 0.0)]
+
+ADR CHECK:
+  Negative ADR: 1 rows
+  Zero ADR:     1,959 rows
+
+ZERO-GUEST BOOKINGS: 180 rows (adults+children+babies = 0)
+
+ZERO-NIGHT STAYS: 715 rows
+
+MISSING VALUES SUMMARY:
+  company: 112,593 (94.31%)
+  agent: 16,340 (13.69%)
+  country: 488 (0.41%)
+  children: 4 (0.00%)

@@ -1,0 +1,97 @@
+MONTE CARLO SIMULATION REPORT
+Hotel Overbooking Optimization  –  MSE 433 Individual Project
+=================================================================
+
+METHODOLOGY
+-----------
+This simulation directly answers the professor's question:
+"Where will you obtain the probability distributions from?"
+
+For each booking, the logistic regression model produces a
+cancellation probability p_i. Show-up is then a Bernoulli trial:
+
+    show_up_i ~ Bernoulli(1 - p_i)
+
+Running N=1000 independent simulations gives a full distribution over
+possible arrival counts, capturing realistic uncertainty without
+assuming any parametric form.
+
+The arrival distribution is NOT assumed to be normal. It is empirically
+constructed from the actual booking mix and their individual risk profiles.
+
+PARAMETERS
+----------
+  Hotel capacity       : 80 rooms
+  Average Daily Rate   : $100.0/night
+  Penalty (baseline)   : $300.0/bumped guest
+  Simulations per run  : 1,000
+  Random seed          : 42
+
+MAIN SCENARIO RESULTS (100 bookings, mixed portfolio)
+------------------------------------------------------
+  Mean expected arrivals  : 84.1  (SD = 4.3)
+  90% CI                  : [77, 91]
+  Optimal overbooking     : 18
+  Expected profit         : $7962
+  Profit vs no-overbooking: +$1339 (+20.2%)
+  Oversell risk at optimal: 0.0%
+
+SENSITIVITY TO PENALTY COST
+----------------------------
+ penalty_cost  optimal_ob  expected_profit  pct_oversell
+          200          18           7961.7           0.0
+          300          18           7961.7           0.0
+          400          18           7961.7           0.0
+          500          18           7961.7           0.0
+
+SEGMENT-SPECIFIC OPTIMAL OVERBOOKING
+--------------------------------------
+                      Segment Mean Cancel%  Optimal OB E[Profit] Oversell%
+High-Risk: Non-Refund Deposit        94.3%           0      $506      0.0%
+      Medium-Risk: No Deposit        26.9%           4     $7315      0.0%
+              Weekend Arrival        30.5%           5     $7280      0.0%
+              Weekday Arrival        26.5%           5     $7421      0.0%
+   Short Lead Time (0-7 days)         8.7%          18     $8000      0.0%
+Long Lead Time (181-365 days)        39.9%           0     $6719      0.0%
+
+KEY INSIGHT: Why Monte Carlo beats simple expected value
+---------------------------------------------------------
+A naive expected-value approach uses:
+    E[arrivals] = sum(1 - p_i) = 0 (approx)
+
+This ignores variance. Monte Carlo captures the full distribution,
+allowing the hotel to reason about RISK (P(oversell)) separately
+from RETURN (expected profit).
+
+Result: The optimal overbooking level balances:
+  - Upside: filling would-be empty rooms with expected cancellations
+  - Downside: paying penalty when cancellations are lower than expected
+
+VALIDATION RESULTS
+------------------
+  Random samples tested  : 100 (n=115 bookings each)
+  90% CI coverage        : 87.0%  (target: ~90%)
+  50% CI coverage        : 50.0%  (target: ~50%)
+  Mean Absolute Error    : 3.6 guests
+  Conclusion: Simulation is well-calibrated
+
+FILES CREATED
+-------------
+  outputs/simulation/arrival_distribution.png    – Arrival uncertainty visualization
+  outputs/simulation/profit_by_overbooking.png   – Profit & risk curves
+  outputs/simulation/sensitivity_penalty.png     – Sensitivity to penalty cost
+  outputs/simulation/segment_overbooking.png     – Optimal OB by segment
+  outputs/simulation/risk_matrix.png             – Risk heatmap
+  outputs/simulation/scenario_comparison.png     – Three scenario comparison
+  outputs/simulation/scenario_1_summary.txt      – High-risk weekend detail
+  outputs/simulation/scenario_2_summary.txt      – Low-risk weekday detail
+  outputs/simulation/scenario_3_summary.txt      – Mixed realistic scenario
+  outputs/simulation/simulation_validation.png   – Validation scatter plot
+  src/monte_carlo.py                             – Reusable simulation module
+
+NEXT STAGE
+----------
+  Dashboard implementation to make this accessible to hotel managers.
+  Input fields:  number of bookings, booking mix (segment), capacity, ADR, penalty
+  Output display: arrival distribution chart, optimal OB recommendation,
+                  expected profit, risk level

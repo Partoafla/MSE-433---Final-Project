@@ -1,0 +1,28 @@
+segment_name,segment_value,count,mean_cancel_prob,std_cancel_prob,actual_cancel_rate
+arrival_date_month,April,7519,0.2893,0.2485,0.324
+arrival_date_month,August,9804,0.2802,0.2528,0.3563
+arrival_date_month,December,5403,0.2723,0.2186,0.2121
+arrival_date_month,February,6467,0.3037,0.2271,0.2369
+arrival_date_month,January,4628,0.2791,0.221,0.1847
+arrival_date_month,July,8465,0.2556,0.2317,0.2545
+arrival_date_month,June,6700,0.274,0.2648,0.2527
+arrival_date_month,March,7683,0.2896,0.234,0.2416
+arrival_date_month,May,7650,0.3097,0.2515,0.3609
+arrival_date_month,November,5060,0.2485,0.2092,0.1895
+arrival_date_month,October,8931,0.2508,0.215,0.2571
+arrival_date_month,September,8328,0.2715,0.2378,0.3368
+is_weekend_arrival,0,60380,0.265,0.2316,0.2646
+is_weekend_arrival,1,26258,0.3047,0.2472,0.305
+customer_type,Contract,3119,0.1656,0.2263,0.1642
+customer_type,Group,536,0.1007,0.1575,0.0989
+customer_type,Transient,71366,0.3032,0.238,0.3032
+customer_type,Transient-Party,11617,0.1543,0.18,0.1533
+deposit_type,No Deposit,85493,0.269,0.2265,0.2688
+deposit_type,Non Refund,1038,0.9434,0.1148,0.947
+deposit_type,Refundable,107,0.2639,0.2257,0.243
+lead_time_bin,0-7d,17855,0.0866,0.1052,0.0851
+lead_time_bin,181-365d,11164,0.3993,0.2689,0.3979
+lead_time_bin,31-90d,22634,0.3209,0.221,0.3215
+lead_time_bin,365d+,561,0.4227,0.3736,0.41
+lead_time_bin,8-30d,16234,0.2545,0.2027,0.255
+lead_time_bin,91-180d,18190,0.3499,0.2393,0.3507

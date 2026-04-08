@@ -1,0 +1,23 @@
+SCENARIO 2: Low-Risk Weekday
+=======================================================
+Description : Corporate / direct bookings · short lead time · special requests
+Bookings    : 100  |  Hotel capacity: 80 rooms
+Mean cancel prob  : 12.0%
+ADR = $100.0  |  Penalty = $300.0/bumped guest
+
+ARRIVAL DISTRIBUTION (1000 simulations)
+  Mean arrivals    : 88.0
+  Std deviation    : 3.1
+  90% CI           : [83, 93]
+
+OPTIMAL OVERBOOKING RECOMMENDATION
+  Optimal OB level : 18
+  Expected profit  : $7998
+  No-OB profit     : $5602
+  Profit gain      : $2397 (+42.8%)
+  Oversell risk    : 0.0% of nights
+  Mean bumped      : 0.00 guests/night on oversell nights
+
+RISK ASSESSMENT
+  P(arrivals > capacity)       : 99.1%
+  P(arrivals > cap+OB)         : 0.0%

@@ -1,0 +1,23 @@
+SCENARIO 3: Mixed Booking (Realistic)
+=======================================================
+Description : Typical hotel mix · OTA + direct + corporate
+Bookings    : 100  |  Hotel capacity: 80 rooms
+Mean cancel prob  : 28.6%
+ADR = $100.0  |  Penalty = $300.0/bumped guest
+
+ARRIVAL DISTRIBUTION (1000 simulations)
+  Mean arrivals    : 71.4
+  Std deviation    : 4.2
+  90% CI           : [64, 78]
+
+OPTIMAL OVERBOOKING RECOMMENDATION
+  Optimal OB level : 4
+  Expected profit  : $7139
+  No-OB profit     : $7134
+  Profit gain      : $6 (+0.1%)
+  Oversell risk    : 0.0% of nights
+  Mean bumped      : 0.00 guests/night on oversell nights
+
+RISK ASSESSMENT
+  P(arrivals > capacity)       : 1.1%
+  P(arrivals > cap+OB)         : 0.0%

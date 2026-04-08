@@ -1,0 +1,23 @@
+SCENARIO 1: High-Risk Weekend
+=======================================================
+Description : Online TA bookings · non-refundable · 90+ day lead time
+Bookings    : 100  |  Hotel capacity: 80 rooms
+Mean cancel prob  : 54.6%
+ADR = $100.0  |  Penalty = $300.0/bumped guest
+
+ARRIVAL DISTRIBUTION (1000 simulations)
+  Mean arrivals    : 45.5
+  Std deviation    : 4.7
+  90% CI           : [38, 54]
+
+OPTIMAL OVERBOOKING RECOMMENDATION
+  Optimal OB level : 0
+  Expected profit  : $4550
+  No-OB profit     : $4550
+  Profit gain      : $0 (+0.0%)
+  Oversell risk    : 0.0% of nights
+  Mean bumped      : 0.00 guests/night on oversell nights
+
+RISK ASSESSMENT
+  P(arrivals > capacity)       : 0.0%
+  P(arrivals > cap+OB)         : 0.0%
